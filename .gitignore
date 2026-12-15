@@ -13,3 +13,6 @@ target/
 build/
 bin/
 **/nbproject/private/
+
+# College project
+Java/Collage-shit/
