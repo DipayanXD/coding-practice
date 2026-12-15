@@ -3,18 +3,17 @@ public class GCD {
     public static void main(String[] args) {
         int x;
         int y;
-        int GCD = 0;
         Scanner s = new Scanner(System.in);
         System.out.print("Enter a 1st number: ");
-        x = s.nextInt();
+        x = Math.abs(s.nextInt());
         System.out.print("Enter a 2nd number: ");
-        y = s.nextInt();
-        for (int i=1;i<x;i++){
-            if(x%i == 0 && y%i == 0){
-                GCD = i;
-            }
+        y = Math.abs(s.nextInt());
+        while (y != 0) {
+            int remainder = x % y;
+            x = y;
+            y = remainder;
         }
-        System.out.println("The GCD of "+x+" & "+y+" = "+GCD);
+        System.out.println("GCD = " + x);
         s.close();
     }
 }
