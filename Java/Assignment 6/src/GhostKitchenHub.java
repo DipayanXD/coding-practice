@@ -1,16 +1,21 @@
+interface Restaurant {
+    void prepareFood(String dish);
+}
+
+interface CloudKitchen extends Restaurant {
+    void packForDelivery();
+    void assignRider();
+}
+
 public class GhostKitchenHub implements CloudKitchen {
-    @Override
-    public void prepareFood(String dish) {
-        System.out.println("Preparing " + dish + "...");
-    }
+    public void prepareFood(String dish) { System.out.println("Preparing " + dish); }
+    public void packForDelivery() { System.out.println("Packing food for delivery."); }
+    public void assignRider() { System.out.println("Delivery rider assigned."); }
 
-    @Override
-    public void packForDelivery() {
-        System.out.println("Packing the order securely for delivery...");
-    }
-
-    @Override
-    public void assignRider() {
-        System.out.println("Delivery rider assigned. Order handed over.");
+    public static void main(String[] args) {
+        GhostKitchenHub k = new GhostKitchenHub();
+        k.prepareFood("Pizza");
+        k.packForDelivery();
+        k.assignRider();
     }
 }

@@ -1,27 +1,29 @@
+abstract class Vehicle {
+    void startEngine() { System.out.println("Engine Started."); }
+    abstract void fuelType();
+}
+
+interface Flyable {
+    void takeOff();
+    void land();
+}
+
+interface Navigable {
+    void setGPSDestination();
+}
+
 public class AeroCar extends Vehicle implements Flyable, Navigable {
-    private final String destination;
+    void fuelType() { System.out.println("Fuel Type: Electric."); }
+    public void setGPSDestination() { System.out.println("GPS Destination: Delhi."); }
+    public void takeOff() { System.out.println("Flying Car Taking Off."); }
+    public void land() { System.out.println("Flying Car Landed."); }
 
-    public AeroCar(String destination) {
-        this.destination = destination;
-    }
-
-    @Override
-    public String fuelType() {
-        return "Hybrid electric power";
-    }
-
-    @Override
-    public void takeOff() {
-        System.out.println("AeroCar is taking off...");
-    }
-
-    @Override
-    public void land() {
-        System.out.println("AeroCar has landed safely.");
-    }
-
-    @Override
-    public void setGPSDestination() {
-        System.out.println("GPS destination set to: " + destination);
+    public static void main(String[] args) {
+        AeroCar car = new AeroCar();
+        car.startEngine();
+        car.fuelType();
+        car.setGPSDestination();
+        car.takeOff();
+        car.land();
     }
 }

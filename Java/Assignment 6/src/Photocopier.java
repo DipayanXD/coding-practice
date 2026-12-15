@@ -1,14 +1,19 @@
-public class Photocopier implements Printer, Scanner {
-    @Override
-    public String scanDocument() {
-        System.out.println("Scanning the physical document...");
-        return "This is the scanned text from the original document.";
-    }
+interface Printer {
+    void printDocument(String text);
+}
 
-    @Override
-    public void printDocument(String text) {
-        System.out.println("Printing document:");
-        System.out.println(text);
-        System.out.println("Copy printed successfully.");
+interface Scanner {
+    String scanDocument();
+}
+
+public class Photocopier implements Printer, Scanner {
+    public String scanDocument() { return "This is the scanned document."; }
+    public void printDocument(String text) { System.out.println("Printing: " + text); }
+
+    public static void main(String[] args) {
+        Photocopier p = new Photocopier();
+        System.out.println("Scanning Document...");
+        String text = p.scanDocument();
+        p.printDocument(text);
     }
 }
