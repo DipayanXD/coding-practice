@@ -1,0 +1,15 @@
+# Java build output
+*.class
+*.jar
+hs_err_pid*
+replay_pid*
+
+# Java IDE and build directories
+.idea/
+*.iml
+.vscode/
+out/
+target/
+build/
+bin/
+**/nbproject/private/
