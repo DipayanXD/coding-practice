@@ -2,20 +2,18 @@ import java.util.Scanner;
 
 public class PalindromeChecker {
     public static void main(String[] args) {
-        Scanner input = new Scanner(System.in);
+        Scanner sc = new Scanner(System.in);
         System.out.print("Enter a string: ");
-        String original = input.nextLine();
-        String reversed = "";
+        String s = sc.nextLine(), rev = "";
 
-        for (int i = original.length() - 1; i >= 0; i--) {
-            reversed = reversed + original.charAt(i);
-        }
+        for (int i = s.length() - 1; i >= 0; i--)
+            rev = rev + s.charAt(i);
 
-        System.out.println("Reversed string: " + reversed);
-        if (original.equalsIgnoreCase(reversed)) {
-            System.out.println("The string is a palindrome.");
-        } else {
-            System.out.println("The string is not a palindrome.");
-        }
+        System.out.println("Reversed: " + rev);
+        if (s.equalsIgnoreCase(rev))
+            System.out.println("Palindrome");
+        else
+            System.out.println("Not a palindrome");
+        sc.close();
     }
 }

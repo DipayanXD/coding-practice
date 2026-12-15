@@ -2,27 +2,24 @@ import java.util.Scanner;
 
 public class EmailValidator {
     public static void main(String[] args) {
-        Scanner input = new Scanner(System.in);
-        System.out.print("Enter an email address: ");
-        String email = input.nextLine().trim();
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter email: ");
+        String email = sc.nextLine();
+        int at = email.indexOf('@');
 
-        int atPosition = email.indexOf('@');
-        if (atPosition <= 0 || atPosition != email.lastIndexOf('@') || atPosition == email.length() - 1) {
-            System.out.println("Invalid email address: use one @ symbol with text on both sides.");
-            return;
-        }
-
-        String username = email.substring(0, atPosition);
-        String domain = email.substring(atPosition + 1);
-        String lowerDomain = domain.toLowerCase();
-
-        System.out.println("Username: " + username);
-        System.out.println("Domain: " + domain);
-
-        if (lowerDomain.endsWith(".com") || lowerDomain.endsWith(".edu") || lowerDomain.endsWith(".in")) {
-            System.out.println("Valid domain extension.");
+        if (at <= 0 || at == email.length() - 1 || email.indexOf('@', at + 1) != -1) {
+            System.out.println("Invalid email address.");
         } else {
-            System.out.println("Invalid domain extension. Allowed extensions: .com, .edu, .in");
+            String user = email.substring(0, at);
+            String domain = email.substring(at + 1).toLowerCase();
+            System.out.println("Username: " + user);
+            System.out.println("Domain: " + domain);
+
+            if (domain.endsWith(".com") || domain.endsWith(".edu") || domain.endsWith(".in"))
+                System.out.println("Valid domain extension.");
+            else
+                System.out.println("Invalid domain extension.");
         }
+        sc.close();
     }
 }

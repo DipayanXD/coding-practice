@@ -2,25 +2,21 @@ import java.util.Scanner;
 
 public class TitleCaseConverter {
     public static void main(String[] args) {
-        Scanner input = new Scanner(System.in);
+        Scanner sc = new Scanner(System.in);
         System.out.print("Enter a sentence: ");
-        String sentence = input.nextLine();
+        String s = sc.nextLine().trim();
+        String result = "";
 
-        String[] words = sentence.split(" ", -1);
-        String titleCase = "";
-
-        for (int i = 0; i < words.length; i++) {
-            String word = words[i];
-            if (i > 0) {
-                titleCase = titleCase + " ";
-            }
-            if (word.length() > 0) {
-                String firstLetter = word.substring(0, 1).toUpperCase();
-                String remainingLetters = word.substring(1).toLowerCase();
-                titleCase = titleCase + firstLetter + remainingLetters;
+        if (!s.isEmpty()) {
+            String[] words = s.split(" ");
+            for (String w : words) {
+                if (w.isEmpty()) continue;
+                if (!result.isEmpty()) result += " ";
+                result += w.substring(0, 1).toUpperCase() + w.substring(1).toLowerCase();
             }
         }
 
-        System.out.println("Title Case: " + titleCase);
+        System.out.println("Title Case: " + result);
+        sc.close();
     }
 }

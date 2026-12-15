@@ -2,33 +2,24 @@ import java.util.Scanner;
 
 public class CharacterCounter {
     public static void main(String[] args) {
-        Scanner input = new Scanner(System.in);
+        Scanner sc = new Scanner(System.in);
         System.out.print("Enter a sentence: ");
-        String sentence = input.nextLine().toLowerCase();
+        String s = sc.nextLine().toLowerCase();
+        int v = 0, c = 0, d = 0, sp = 0;
 
-        int vowels = 0;
-        int consonants = 0;
-        int numbers = 0;
-        int specialCharacters = 0; // Includes spaces.
-
-        for (int i = 0; i < sentence.length(); i++) {
-            char character = sentence.charAt(i);
-            if (Character.isLetter(character)) {
-                if ("aeiou".indexOf(character) >= 0) {
-                    vowels++;
-                } else {
-                    consonants++;
-                }
-            } else if (Character.isDigit(character)) {
-                numbers++;
-            } else {
-                specialCharacters++;
-            }
+        for (int i = 0; i < s.length(); i++) {
+            char ch = s.charAt(i);
+            if (Character.isLetter(ch)) {
+                if ("aeiou".indexOf(ch) >= 0) v++;
+                else c++;
+            } else if (Character.isDigit(ch)) d++;
+            else sp++;
         }
 
-        System.out.println("Vowels: " + vowels);
-        System.out.println("Consonants: " + consonants);
-        System.out.println("Numbers: " + numbers);
-        System.out.println("Special characters (including spaces): " + specialCharacters);
+        System.out.println("Vowels: " + v);
+        System.out.println("Consonants: " + c);
+        System.out.println("Numbers: " + d);
+        System.out.println("Special Characters: " + sp);
+        sc.close();
     }
 }

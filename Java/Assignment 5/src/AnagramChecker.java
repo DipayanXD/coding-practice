@@ -1,29 +1,23 @@
-import java.util.Arrays;
 import java.util.Scanner;
+import java.util.Arrays;
 
 public class AnagramChecker {
     public static void main(String[] args) {
-        Scanner input = new Scanner(System.in);
-        System.out.print("Enter the first string: ");
-        String first = input.nextLine();
-        System.out.print("Enter the second string: ");
-        String second = input.nextLine();
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter first string: ");
+        String a = sc.nextLine();
+        System.out.print("Enter second string: ");
+        String b = sc.nextLine();
 
-        // Compare lengths first, as required by the assignment.
-        if (first.length() != second.length()) {
-            System.out.println("The strings are not anagrams.");
-            return;
-        }
-
-        char[] firstCharacters = first.toLowerCase().toCharArray();
-        char[] secondCharacters = second.toLowerCase().toCharArray();
-        Arrays.sort(firstCharacters);
-        Arrays.sort(secondCharacters);
-
-        if (Arrays.equals(firstCharacters, secondCharacters)) {
-            System.out.println("The strings are anagrams.");
+        if (a.length() != b.length()) {
+            System.out.println("Not Anagrams");
         } else {
-            System.out.println("The strings are not anagrams.");
+            char[] x = a.toLowerCase().toCharArray();
+            char[] y = b.toLowerCase().toCharArray();
+            Arrays.sort(x);
+            Arrays.sort(y);
+            System.out.println(Arrays.equals(x, y) ? "Anagrams" : "Not Anagrams");
         }
+        sc.close();
     }
 }
