@@ -20,7 +20,8 @@ class Invoice {
     }
 
     void displayInvoice() {
-        System.out.printf("%-12s %-18s %-10s %-10s %-12s %-8s%n", itemId, itemName, quantity,price, discount + "%", gst + "%");
+        System.out.printf("%-12s %-18s Qty: %-3d Price: %-8.2f Discount: %-5.1f%% GST: %-5.1f%% Total: %.2f%n",
+                itemId, itemName, quantity, price, discount, gst, calculateInvoice());
     }
 
     public static void main(String[] args) {

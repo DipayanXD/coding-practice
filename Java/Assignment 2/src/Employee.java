@@ -26,6 +26,8 @@ class Employee {
     }
 
     void displayEmpDetails() {
+        System.out.println("Employee ID: " + employeeId);
+        System.out.println("Employee Name: " + employeeName);
         System.out.println("Basic Pay: " + basicPay);
         System.out.println("HRA: " + hra);
         System.out.println("DA: " + da);
@@ -35,8 +37,15 @@ class Employee {
 
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
+        System.out.print("Enter Employee ID: ");
+        int id = sc.nextInt();
+        sc.nextLine();
+        System.out.print("Enter Employee Name: ");
+        String name = sc.nextLine();
         System.out.print("Enter Basic Pay: ");
         Employee e = new Employee(sc.nextDouble());
+        e.employeeId = id;
+        e.employeeName = name;
         e.calculateSalary();
         e.displayEmpDetails();
         sc.close();
