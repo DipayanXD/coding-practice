@@ -39,5 +39,6 @@ class Employee {
         Employee e = new Employee(sc.nextDouble());
         e.calculateSalary();
         e.displayEmpDetails();
+        sc.close();
     }
 }
